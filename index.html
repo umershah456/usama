@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Azure Shores | Top 10 Beautiful Beaches</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4fbff;
+      color: #112233;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #0077b6;
+    }
+
+    nav a {
+      margin-left: 22px;
+      text-decoration: none;
+      color: #112233;
+      font-weight: bold;
+    }
+
+    .hero {
+      height: 92vh;
+      background: linear-gradient(rgba(0, 40, 70, 0.35), rgba(0, 40, 70, 0.35)),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1800');
+      background-position: center;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      max-width: 760px;
+      margin: auto;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 22px;
+      margin-right: 8px;
+      background: #00b4d8;
+      color: white;
+      padding: 13px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-history {
+      background: #023e8a;
+    }
+
+    section {
+      padding: 75px 6%;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 38px;
+      color: #023e8a;
+      margin-bottom: 12px;
+    }
+
+    .sub {
+      text-align: center;
+      color: #555555;
+      margin-bottom: 32px;
+    }
+
+    .names-box {
+      background: white;
+      max-width: 560px;
+      margin: 0 auto 40px auto;
+      padding: 30px 40px;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .names-box h3 {
+      text-align: center;
+      color: #0077b6;
+      margin-bottom: 18px;
+      font-size: 24px;
+    }
+
+    .names-box ol {
+      line-height: 2.1;
+      color: #333333;
+      font-size: 17px;
+      padding-left: 22px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 35px;
+    }
+
+    input {
+      padding: 13px 18px;
+      border: 1px solid #cccccc;
+      border-radius: 25px;
+      min-width: 280px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card div {
+      padding: 20px;
+    }
+
+    .rank {
+      background: #023e8a;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    .card h3 {
+      color: #0077b6;
+      margin-top: 12px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: #555555;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #caf0f8;
+      color: #023e8a;
+      padding: 5px 11px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    footer {
+      background: #001d3d;
+      color: white;
+      text-align: center;
+      padding: 35px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 20;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-box {
+      background: white;
+      max-width: 650px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 18px;
+    }
+
+    .modal-box img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .modal-box div {
+      padding: 25px;
+      line-height: 1.7;
+    }
+
+    .modal-box h3 {
+      color: #023e8a;
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+
+    .close {
+      float: right;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 700px) {
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">Azure Shores</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#beaches">Top 10 Beaches</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero" id="home">
+    <div>
+      <h1>Top 10 Most Beautiful Beaches in the World</h1>
+      <p>
+        Crystal-clear water, soft white sand, golden sunsets
+        and unforgettable coastal experiences await you.
+      </p>
+      <a class="btn" href="#beaches">Explore Top 10</a>
+    </div>
+  </div>
+
+  <section id="beaches">
+    <h2 class="title">Top 10 Beach Destinations</h2>
+    <p class="sub">
+      Search your dream destination and plan your perfect holiday.
+    </p>
+
+    <div class="names-box">
+      <h3>Our Top 10 Beaches</h3>
+      <ol>
+        <li>Whitehaven Beach, Australia</li>
+        <li>Maldives, Maldives</li>
+        <li>Bora Bora, French Polynesia</li>
+        <li>Anse Source d'Argent, Seychelles</li>
+        <li>Navagio Beach, Greece</li>
+        <li>Grace Bay, Turks and Caicos</li>
+        <li>Seven Mile Beach, Cayman Islands</li>
+        <li>Pink Sands Beach, Bahamas</li>
+        <li>Railay Beach, Thailand</li>
+        <li>Tulum Beach, Mexico</li>
+      </ol>
+    </div>
+
+    <div class="controls">
+      <input id="search" placeholder="Search beach or country..." onkeyup="render()">
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="contact">
+    <h2 class="title">Plan Your Beach Holiday</h2>
+    <p class="sub">
+      Tell us your dream destination and we will help you plan the perfect trip.
+    </p>
+
+    <div class="controls">
+      <input placeholder="Your name">
+      <input placeholder="Your email">
+      <input placeholder="Dream beach">
+      <button class="btn" onclick="alert('Thank you! Your request has been received.')">
+        Send Request
+      </button>
+    </div>
+  </section>
+
+  <footer>
+    <h3>Azure Shores</h3>
+    <p>Explore • Relax • Travel • Repeat</p>
+    <p>© 2026 Azure Shores. All rights reserved.</p>
+  </footer>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <img id="mImg">
+      <div>
+        <span class="close" onclick="document.getElementById('modal').style.display='none'">×</span>
+        <h2 id="mTitle"></h2>
+        <p id="mText"></p>
+        <p>
+          <b>Best Time to Visit:</b>
+          <span id="mTime"></span>
+        </p>
+        <div id="historyBox">
+          <h3>History</h3>
+          <p id="mHistory"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const beaches = [
+      {
+        name: "Whitehaven Beach",
+        country: "Australia",
+        time: "May to October",
+        img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000",
+        desc: "Famous for its pure white silica sand and crystal-clear turquoise water.",
+        history: "Whitehaven Beach is located on Whitsunday Island, the largest of the Whitsunday Islands. The island was named by Captain James Cook in 1770, who sailed through the passage on Whit Sunday. For thousands of years before that, the Ngaro people lived in this region and left rock art in nearby caves. Today the beach is protected as part of the Whitsunday Islands National Park, and its sand is made of 98 percent pure silica, which is why it stays cool under the feet even on hot days."
+      },
+      {
+        name: "Maldives",
+        country: "Maldives",
+        time: "November to April",
+        img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1000",
+        desc: "A luxury paradise of private islands, overwater villas and transparent lagoons.",
+        history: "The Maldives is a chain of about 1,200 coral islands in the Indian Ocean, settled more than 2,500 years ago by people from India and Sri Lanka. It became a sultanate in 1153 and later came under Portuguese, Dutch and British influence before gaining full independence in 1965. Tourism began in 1972 with the first resort on Kurumba Island, and today the Maldives is world famous for its luxury resorts and overwater villas."
+      },
+      {
+        name: "Bora Bora",
+        country: "French Polynesia",
+        time: "May to October",
+        img: 'bora.jpg',
+        desc: "A romantic paradise surrounded by an emerald lagoon and Mount Otemanu.",
+        history: "Bora Bora was first settled by Polynesian voyagers around the 4th century and its original name, Pora Pora, means first born. Captain James Cook visited the island in 1769, and it later became part of French Polynesia. During the Second World War, American forces built a supply base and airstrip here. After the war, the island slowly became one of the most famous honeymoon destinations in the world."
+      },
+      {
+        name: "Anse Source d'Argent",
+        country: "Seychelles",
+        time: "April to May, October to November",
+        img: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1000",
+        desc: "Soft pink sand, giant granite rocks and calm shallow water.",
+        history: "Anse Source d'Argent lies on La Digue Island in the Seychelles, an archipelago first visited by Arab sailors and later claimed by France in 1756. The islands were named after the French finance minister, the Vicomte Moreau de Sechelles. La Digue was named after a French ship that arrived in 1768. The beach became world famous through photographs and films, and its giant granite boulders are among the oldest rocks on Earth."
+      },
+      {
+        name: "Navagio Beach",
+        country: "Greece",
+        time: "May to September",
+        img: "https://images.unsplash.com/photo-1533105079780-92b9be482077?w=1000",
+        desc: "Also called Shipwreck Beach, surrounded by white cliffs and blue water.",
+        history: "Navagio Beach on the Greek island of Zakynthos was originally called Agios Georgios. It got its famous name in 1980, when the ship MV Panagiotis ran aground here during a storm while allegedly carrying smuggled cigarettes. The rusting ship still rests on the white sand today, which is why the beach is also called Shipwreck Beach. It can only be reached by boat and is one of the most photographed places in Greece."
+      },
+      {
+        name: "Grace Bay",
+        country: "Turks and Caicos",
+        time: "December to April",
+        img: "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1000",
+        desc: "Powder-soft white sand and some of the clearest water in the Caribbean.",
+        history: "Grace Bay is located on Providenciales Island in the Turks and Caicos. The islands were first inhabited by the Taino and Lucayan peoples, and Christopher Columbus is believed to have made his first landfall in this region in 1492. The name Turks comes from the Turk's head cactus, and Caicos comes from the Lucayan words meaning string of islands. Grace Bay remained quiet until the 1980s, when luxury resorts turned it into a world class beach."
+      },
+      {
+        name: "Seven Mile Beach",
+        country: "Cayman Islands",
+        time: "November to April",
+        img: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1000",
+        desc: "Golden sand, luxury resorts, restaurants and exciting water sports.",
+        history: "Seven Mile Beach is on Grand Cayman, the largest of the Cayman Islands. Columbus sighted the islands in 1503 and named them Las Tortugas because of the many sea turtles. The name Cayman comes from the Carib word for crocodile. Despite its name, the beach is actually about five and a half miles long. It developed from a quiet stretch of sand into the most famous resort area in the Caribbean."
+      },
+      {
+        name: "Pink Sands Beach",
+        country: "Bahamas",
+        time: "November to April",
+        img: "https://images.unsplash.com/photo-1548574505-5e239809ee19?w=1000",
+        desc: "Unique natural pink sand and peaceful crystal-clear Atlantic water.",
+        history: "Pink Sands Beach stretches along Harbour Island in the Bahamas. The Bahamas were first inhabited by the Lucayan people, and Columbus landed here in 1492 on his first voyage to the Americas. Harbour Island was settled by English colonists in the 1700s and was once the capital of the Bahamas. The beach gets its pink color from tiny red shells of microscopic organisms called foraminifera mixed with the white sand."
+      },
+      {
+        name: "Railay Beach",
+        country: "Thailand",
+        time: "November to March",
+        img: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1000",
+        desc: "Accessible only by boat, surrounded by limestone cliffs and jungle.",
+        history: "Railay is a small peninsula in Krabi Province, Thailand, cut off from the mainland by high limestone cliffs, so it can only be reached by boat. The area has been inhabited for thousands of years, and ancient paintings have been found in nearby caves. For a long time it was a quiet fishing area, but in the 1980s rock climbers and backpackers discovered its cliffs and beaches, and it became one of Thailand's most loved destinations."
+      },
+      {
+        name: "Tulum Beach",
+        country: "Mexico",
+        time: "November to April",
+        img: "https://images.unsplash.com/photo-1512813195386-6cf811ad3542?w=1000",
+        desc: "White sand, turquoise sea, ancient Mayan ruins and beach clubs.",
+        history: "Tulum was an important Maya port city built on a cliff above the Caribbean Sea. It reached its peak between the 13th and 15th centuries and traded in jade, obsidian and turquoise. Its original name, Zama, means place of the dawning sun. The Spanish arrived in 1518, and the city was abandoned by the end of the 16th century. Today visitors can swim at the beach below the ancient ruins, making Tulum unique in the world."
+      }
+    ];
+
+    function render() {
+      let q = document.getElementById("search").value.toLowerCase();
+      let html = "";
+
+      beaches.forEach(function (b, i) {
+        let fullName = (b.name + " " + b.country).toLowerCase();
+
+        if (fullName.includes(q)) {
+          html += `
+            <div class="card">
+              <img src="${b.img}">
+              <div>
+                <span class="rank">#${i + 1} in the World</span>
+                <h3>${b.name}, ${b.country}</h3>
+                <p>${b.desc}</p>
+                <span class="tag">Best Time: ${b.time}</span>
+                <br>
+                <button class="btn" onclick="openModal(${i}, false)">View Details</button>
+                <button class="btn btn-history" onclick="openModal(${i}, true)">History</button>
+              </div>
+            </div>
+          `;
+        }
+      });
+
+      document.getElementById("grid").innerHTML = html || "<p>No beach found.</p>";
+    }
+
+    function openModal(i, showHistory) {
+      let b = beaches[i];
+
+      document.getElementById("mImg").src = b.img;
+      document.getElementById("mTitle").innerText =
+        "#" + (i + 1) + " " + b.name + ", " + b.country;
+      document.getElementById("mText").innerText = b.desc;
+      document.getElementById("mTime").innerText = b.time;
+      document.getElementById("mHistory").innerText = b.history;
+      document.getElementById("historyBox").style.display =
+        showHistory ? "block" : "none";
+      document.getElementById("modal").style.display = "flex";
+    }
+
+    render();
+  </script>
+
+</body>
+</html>
